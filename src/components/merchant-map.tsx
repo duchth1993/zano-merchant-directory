@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { divIcon } from "leaflet";
 import { maplibreGL } from "@maplibre/maplibre-gl-leaflet";
 import { MapContainer, Marker, Popup, Tooltip, useMap } from "react-leaflet";
 import { setWorkerUrl } from "maplibre-gl";
 import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import type { Marker as LeafletMarker } from "leaflet";
 
 import type { Merchant } from "@/lib/merchants";
 
@@ -61,6 +62,7 @@ function MerchantPin({
   globalCount: number;
   onSelectMerchant: (merchant: Merchant) => void;
 }) {
+  const markerRef = useRef<LeafletMarker | null>(null);
   const icon = useMemo(() => {
     const offset = globalCount > 1 ? globalIndex - (globalCount - 1) / 2 : 0;
     return divIcon({
@@ -71,8 +73,15 @@ function MerchantPin({
     });
   }, [globalCount, globalIndex, isActive]);
 
+  useEffect(() => {
+    if (isActive) {
+      markerRef.current?.openPopup();
+    }
+  }, [isActive]);
+
   return (
     <Marker
+      ref={markerRef}
       position={[merchant.lat, merchant.lng]}
       icon={icon}
       title={merchant.name}
@@ -83,19 +92,17 @@ function MerchantPin({
       <Tooltip direction="top" offset={[0, -16]}>
         {merchant.name}
       </Tooltip>
-      {isActive ? (
-        <Popup autoPan>
-          <div className="map-popup-content">
-            <span className="map-popup-kicker">{merchant.category}</span>
-            <strong>{merchant.name}</strong>
-            <span className="map-popup-country">{merchant.country}</span>
-            <p>{merchant.description}</p>
-            <a href={merchant.link} target="_blank" rel="noreferrer">
-              Visit website
-            </a>
-          </div>
-        </Popup>
-      ) : null}
+      <Popup autoPan>
+        <div className="map-popup-content">
+          <span className="map-popup-kicker">{merchant.category}</span>
+          <strong>{merchant.name}</strong>
+          <span className="map-popup-country">{merchant.country}</span>
+          <p>{merchant.description}</p>
+          <a href={merchant.link} target="_blank" rel="noreferrer">
+            Visit website
+          </a>
+        </div>
+      </Popup>
     </Marker>
   );
 }
