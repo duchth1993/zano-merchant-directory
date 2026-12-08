@@ -12,17 +12,10 @@ A modern, interactive web application that aggregates and visualizes every platf
 
 ## 🌐 Live Demo
 
-👉 **[Zano Merchant Directory — Live](https://your-vercel-link.vercel.app)**
+👉 **[Zano Merchant Directory — Live](https://zano-zerchant-directory.vercel.app/)**
 
 ---
 
-## 📸 Screenshots
-
-![Zano Merchant Directory UI](./screenshot.png)
-
-*Dark-themed, brand-aligned interface with interactive Leaflet map and glassmorphism merchant cards.*
-
----
 
 ## 💡 Why This Matters for Zano
 
@@ -81,10 +74,8 @@ This directly supports Zano's **merchant onboarding priority** (highlighted in M
 
 ```bash
 # Clone the repository
-git clone https://github.com/ducpickbigwin/zano-merchant-directory.git
+git clone https://github.com/duchth1993/zano-merchant-directory.git
 cd zano-merchant-directory
-
-
 
 # Install dependencies
 npm install
